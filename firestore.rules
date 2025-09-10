@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+  
+  match /gd-airo-2024-q4/{document=**} {
+  allow read,write: if true;
+  }
+  
+   match /bniranjankumar/{document=**} {
+      allow read, write: if true; // Anyone can read and write
+    }
+    match /{document=**} {
+      // Allow read and write access only to users with Grid Dynamics email addresses
+      allow read, write: if request.auth != null && request.auth.token.email.matches('.*@griddynamics\\.com$');
+    }
+  }
+}
