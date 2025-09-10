@@ -15,7 +15,12 @@ export async function getLocation(): Promise<Location> {
         const { latitude, longitude } = position.coords;
         try {
           const response = await fetch(
-            `/api/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
+            `/api/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`,
+            {
+              headers: {
+                "User-Agent": "Your-App-Name/1.0",
+              },
+            }
           );
           if (!response.ok) {
             throw new Error(`Error: ${response.status}`);
@@ -59,7 +64,11 @@ export async function getCoordsFromAddress(
       if (!address || address.trim() === "") {
         return reject("Address cannot be empty");
       }
-      const response = await fetch(`/api/search?format=jsonv2&q=${address}`);
+      const response = await fetch(`/api/search?format=jsonv2&q=${address}`, {
+        headers: {
+          "User-Agent": "Your-App-Name/1.0",
+        },
+      });
       if (!response.ok) {
         return reject(`Error: ${response.status}`);
       }

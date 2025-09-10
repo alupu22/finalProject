@@ -7,7 +7,7 @@ export async function getCurrentMetrics(
 ): Promise<AirQualityMetrics | null> {
   try {
     const responseApi = await fetch(
-      `http://api.weatherbit.io/v2.0/current/airquality?lat=${
+      `https://api.weatherbit.io/v2.0/current/airquality?lat=${
         device!.deviceLat
       }&lon=${device!.deviceLong}&key=${API_KEY}`
     );
@@ -55,7 +55,7 @@ export async function fetchTodayData(
 ): Promise<TimeSeriesData> {
   const [airRes, tempRes] = await Promise.all([
     fetch(
-      `http://api.weatherbit.io/v2.0/forecast/airquality?lat=${device.deviceLat}&lon=${device.deviceLong}&hours=24&key=${API_KEY}`
+      `https://api.weatherbit.io/v2.0/forecast/airquality?lat=${device.deviceLat}&lon=${device.deviceLong}&hours=24&key=${API_KEY}`
     ),
     fetch(
       `https://api.weatherbit.io/v2.0/forecast/hourly?lat=${device.deviceLat}&lon=${device.deviceLong}&hours=24&key=${API_KEY}`

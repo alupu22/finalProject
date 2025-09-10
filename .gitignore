@@ -5,3 +5,4 @@ dist/
 .env
 .env.local
 coverage
+firebase-debug.log
